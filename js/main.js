@@ -14,7 +14,7 @@
     return "https://wa.me/" + DOJO.telefonoIntl + "?text=" + texto;
   }
 
-  var WA_CLASE_GRATIS = "https://api.whatsapp.com/send/?phone=5491159397079&text=Hola%21+Quer%C3%ADa+consultar+por+las+clases+de+Aikido.&type=phone_number&app_absent=0";
+  var WA_CLASE_GRATIS = "https://api.whatsapp.com/send/?phone=5491159397079&text=Hola%21+Vi+la+promo+2x1+y+quiero+probar+una+clase+de+aikido.&type=phone_number&app_absent=0";
 
   function openWa(mensaje) {
     var url = waLink(mensaje);
