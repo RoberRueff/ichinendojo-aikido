@@ -6,7 +6,6 @@
 const DOJO = {
   telefonoLocal: "11 5939-7079",
   telefonoIntl: "5491159397079",
-  email: "info@ichinendojo.com.ar",
 };
 
 const BENEFICIOS = [
@@ -58,21 +57,18 @@ const INSTRUCTORES = [
     grado: "2do. Dan",
     dia: "Lunes",
     horario: "19.30 – 20.30 hs",
-    foto: "assets/img/carlos-kostoff.webp",
   },
   {
     nombre: "Rober Rueff",
     grado: "4to. Dan",
     dia: "Miércoles",
     horario: "19.30 – 20.30 hs",
-    foto: "assets/img/logo.png",
   },
   {
     nombre: "Nestor Pace",
     grado: "1er. Dan",
     dia: "Viernes",
     horario: "19.30 – 20.30 hs",
-    foto: null,
   },
 ];
 
@@ -92,8 +88,8 @@ const SEDES = [
     nombre: "Ichinen Dojo La Emiliana",
     direccion: "Terrada 4243, 1er. piso, Villa Pueyrredón, CABA",
     clases: [
-      { dia: "Lunes", horario: "19 a 20.30 hs." },
-      { dia: "Viernes", horario: "19 a 20.30 hs." },
+      { dia: "Lunes", horario: "19.30 a 20.30 hs." },
+      { dia: "Viernes", horario: "19.30 a 20.30 hs." },
     ],
   }
 ]
@@ -125,7 +121,7 @@ const FAQ = [
   },
   {
     pregunta: "¿Cuánto dura una clase?",
-    respuesta: "En Ichinen Dojo Central (Navarro) cada clase dura 1 hora; en Ichinen Dojo La Emiliana, 1 hora y media.",
+    respuesta: "En Ichinen Dojo Central (Navarro) cada clase dura 1 hora, igual que en Ichinen Dojo La Emiliana.",
     origen: "redactada",
   },
   {

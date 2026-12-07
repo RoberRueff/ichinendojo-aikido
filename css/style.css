@@ -195,8 +195,8 @@ h2::after {
   .site-nav { gap: 2px; }
   .site-nav a { padding: 8px 8px; font-size: 0.78rem; }
 }
-/* Globo "Te respondemos por WhatsApp…": debajo del "Quiero probar clase gratis" del menú
-   y de los botones "Probá una clase gratis..." (ahí como ::after, así el texto está en un solo lugar) */
+/* Globos: debajo del "Quiero probar clase gratis" del menú
+   y de los botones "Hola! Vi la promo 2x1..." (ahí como ::after, así el texto está en un solo lugar) */
 .site-nav__cta { position: relative; }
 .site-nav__hint,
 a.btn--accent::after {
@@ -227,7 +227,7 @@ a.btn--accent { position: relative; }
 a.btn--accent:hover,
 a.btn--accent:focus-visible { z-index: 10; }  /* el globo queda por encima de lo que sigue */
 a.btn--accent::after {
-  content: "Clase lunes, miércoles y viernes: 19.30 hs.";
+  content: "En un 2x1, el primer mes pagan una sola cuota entre los dos.";
   left: 50%;
   transform: translate(-50%, -4px);
 }
@@ -752,30 +752,7 @@ a.btn--accent:focus-visible::after { transform: translate(-50%, 0); }
 }
 .whatsapp-float:hover svg,
 .whatsapp-float:focus-visible svg { transform: rotate(-12deg); }
-.whatsapp-float::after {   /* leyenda a la izquierda del botón */
-  content: "Vi el anuncio y quiero mi clase gratis desde wp.";
-  position: absolute;
-  right: calc(100% + 12px);
-  top: 50%;
-  transform: translateY(-50%);
-  width: 220px;
-  padding: 10px 12px;
-  border-radius: 4px;
-  background: var(--color-white);
-  color: var(--color-black);
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  line-height: 1.4;
-  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .2s ease, visibility .2s;
-  pointer-events: none;
-}
-.whatsapp-float:hover::after,
-.whatsapp-float:focus-visible::after { opacity: 1; visibility: visible; }
 @media (prefers-reduced-motion: reduce) {
-  .whatsapp-float::after { transition: none; }
   .whatsapp-float,
   .whatsapp-float svg { transition: none; }
   .whatsapp-float:hover,

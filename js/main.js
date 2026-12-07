@@ -219,7 +219,7 @@
       telBtn.href = "tel:+541159397079";
       telBtn.setAttribute("data-analytics-location", "sede-" + sede.id);
 
-      var ctaBtn = el("a", "btn btn--accent", "Probá una clase gratis...");
+      var ctaBtn = el("a", "btn btn--accent", "Hola! Vi la promo 2x1 y quiero probar una clase de aikido.");
       ctaBtn.href = WA_CLASE_GRATIS;
       ctaBtn.target = "_blank";
       ctaBtn.rel = "noopener noreferrer";
@@ -347,8 +347,7 @@
     }, function () {
       return "Hola! Soy " + nombre.value.trim() + " (" + email.value.trim() + "). " + mensaje.value.trim();
     }, "envio_formulario", function (texto) {
-      window.location.href = "mailto:info@ichinendojo.com.ar?subject=" + encodeURIComponent("Consulta desde el sitio web") +
-        "&body=" + encodeURIComponent(texto);
+      openWa(texto);
       document.getElementById("contactFormOk").hidden = false;
     });
   }
