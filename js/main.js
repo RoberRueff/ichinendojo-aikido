@@ -347,7 +347,8 @@
     }, function () {
       return "Hola! Soy " + nombre.value.trim() + " (" + email.value.trim() + "). " + mensaje.value.trim();
     }, "envio_formulario", function (texto) {
-      openWa(texto);
+      window.location.href = "mailto:info@ichinendojo.com.ar,robertorueff@gmail.com?subject=" + encodeURIComponent("Consulta desde el sitio web") +
+        "&body=" + encodeURIComponent(texto);
       document.getElementById("contactFormOk").hidden = false;
     });
   }
