@@ -37,7 +37,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="preload" href="assets/img/action-hands-800.webp" as="image" fetchpriority="high"
     media="(max-width: 720px)">
   <link rel="preload" href="assets/img/action-hands.webp" as="image" fetchpriority="high" media="(min-width: 721px)">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261209c">
 </head>
 
 <body>
@@ -80,8 +80,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           No necesitás experiencia previa.<br>
           Probá una clase gratis sin compromiso.
         </p>
-        <a href="https://api.whatsapp.com/send/?phone=5491159397079&amp;text=Hola%21+Vi+la+promo+2x1+y+quiero+probar+una+clase+de+aikido.&amp;type=phone_number&amp;app_absent=0"
-          class="btn btn--accent" target="_blank" rel="noopener noreferrer">Hola! Vi la promo 2x1 y quiero probar una clase de aikido.</a>
+        <p class="promo-nota">Clase de prueba gratis para cada uno. Si se inscriben dos juntos (2x1), el primer mes pagan una sola cuota.</p>
+        <details class="hero__elegir">
+          <summary class="btn btn--accent">Promo 2x1 y quiero probar una clase de aikido Gratis</summary>
+                    <a href="https://api.whatsapp.com/send/?phone=5491159397079&amp;text=Hola%21+Vi+la+promo+2x1+y+quiero+probar+una+clase+de+aikido.&amp;type=phone_number&amp;app_absent=0"
+            class="btn btn--accent" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="#contactForm" class="btn btn--outline">Formulario de contacto</a>
+        </details>
       </div>
     </section>
 
@@ -113,6 +118,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <h3 class="cta-heading">Probá una clase gratis,<br>los esperamos.</h3>
           <a href="https://api.whatsapp.com/send/?phone=5491159397079&amp;text=Hola%21+Vi+la+promo+2x1+y+quiero+probar+una+clase+de+aikido.&amp;type=phone_number&amp;app_absent=0"
           class="btn btn--accent" target="_blank" rel="noopener noreferrer">Hola! Vi la promo 2x1 y quiero probar una clase de aikido.</a>
+        <p class="promo-nota">Clase de prueba gratis para cada uno. Si se inscriben dos juntos (2x1), el primer mes pagan una sola cuota.</p>
         </div>
       </div>
     </section>
@@ -142,6 +148,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <p><strong>Do (道)</strong>: Camino o vía.</p>
           <a href="https://api.whatsapp.com/send/?phone=5491159397079&amp;text=Hola%21+Vi+la+promo+2x1+y+quiero+probar+una+clase+de+aikido.&amp;type=phone_number&amp;app_absent=0"
           class="btn btn--accent" target="_blank" rel="noopener noreferrer">Hola! Vi la promo 2x1 y quiero probar una clase de aikido.</a>
+        <p class="promo-nota">Clase de prueba gratis para cada uno. Si se inscriben dos juntos (2x1), el primer mes pagan una sola cuota.</p>
         </div>
         <ul class="checklist">
           <li>Se basa en la no resistencia</li>
@@ -186,6 +193,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <div class="accordion" id="faqAccordionCompleto"></div>
         <a href="https://api.whatsapp.com/send/?phone=5491159397079&amp;text=Hola%21+Vi+la+promo+2x1+y+quiero+probar+una+clase+de+aikido.&amp;type=phone_number&amp;app_absent=0"
           class="btn btn--accent" target="_blank" rel="noopener noreferrer">Hola! Vi la promo 2x1 y quiero probar una clase de aikido.</a>
+        <p class="promo-nota">Clase de prueba gratis para cada uno. Si se inscriben dos juntos (2x1), el primer mes pagan una sola cuota.</p>
       </div>
     </section>
 
@@ -203,6 +211,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <h3 class="cta-heading">Probá una clase gratis,<br>los esperamos.</h3>
         <a href="https://api.whatsapp.com/send/?phone=5491159397079&amp;text=Hola%21+Vi+la+promo+2x1+y+quiero+probar+una+clase+de+aikido.&amp;type=phone_number&amp;app_absent=0"
           class="btn btn--accent" target="_blank" rel="noopener noreferrer">Hola! Vi la promo 2x1 y quiero probar una clase de aikido.</a>
+        <p class="promo-nota">Clase de prueba gratis para cada uno. Si se inscriben dos juntos (2x1), el primer mes pagan una sola cuota.</p>
         <a href="tel:+541159397079" class="btn btn--outline js-phone"
           data-analytics-location="galeria">&#128222; 11 5939-7079</a>
       </div>
@@ -304,8 +313,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             aria-describedby="cfMensajeError" required></textarea>
           <p class="contact-form__error" id="cfMensajeError" hidden></p>
           <button type="submit" class="btn btn--accent">Enviar</button>
-          <p class="contact-form__ok" id="contactFormOk" role="status" hidden><strong>Mensaje enviado con éxito.!</strong></p>
-          <p class="contact-form__nota">Tu mensaje se abre en tu programa de correo para enviarlo a info@ichinendojo.com.ar y robertorueff@gmail.com; el sitio no lo guarda.</p>
+          <p class="contact-form__ok" id="contactFormOk" role="status" hidden><strong>📧 Se abrió tu correo con el mensaje listo.</strong><br>Tocá «Enviar» en tu programa de correo para que nos llegue. Si no se abrió, escribinos a info@ichinendojo.com.ar.</p>
         </form>
       </div>
     </div>
@@ -327,7 +335,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   </a>
 
   <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261209c"></script>
 </body>
 
 </html>

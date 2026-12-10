@@ -12,6 +12,31 @@ Este proyecto define un esqueleto de trabajo en `ai/`. Antes de tocar nada, ejec
 
 Los documentos `ai/` son la **fuente de verdad**. Este archivo solo orienta y enlaza; si hay conflicto, mandan los `ai/`. Al cambiar el comportamiento del sitio, **actualizar el doc `ai/` correspondiente en el mismo cambio** para no reintroducir deriva de documentación.
 
+## ✅ Revisión obligatoria en cada modificación o actualización
+
+Después de cambiar cualquier archivo, y siempre antes de commitear o subir a DonWeb:
+
+El paso 1 corre solo antes de cada commit (hook `dev/hooks/pre-commit`) y lo bloquea si falla. En un clon nuevo, activarlo una vez con `git config core.hooksPath dev/hooks`. No usar `--no-verify`.
+
+1. Correr `python3 dev/check.py` (sintaxis, hash de la CSP, `noopener`, teléfono, direcciones, mensaje de WhatsApp, archivos faltantes, peso de imágenes). Si falla, corregir antes de seguir.
+2. Revisar a mano lo que el script no ve, sobre lo que se tocó:
+   - **Inconsistencias:** textos, promo, horarios y canal de envío iguales en la página, `privacidad.html` y `ai/`. Si cambia `privacidad.html`, actualizar su fecha y `sitemap.xml`.
+   - **Seguridad:** sin claves ni datos personales nuevos (el repo es **público**), texto del usuario solo con `textContent` / `encodeURIComponent`, sin scripts de terceros nuevos.
+   - **Velocidad:** imágenes en WebP con `width`/`height`, `loading="lazy"` debajo del primer pantallazo, sin librerías nuevas.
+   - **Navegador:** desktop y ~375px, sin errores de consola.
+3. Si se publicó en DonWeb: comprobar que https://ichinendojo.com.ar carga, que `/CLAUDE.md` y `/ai/analysis.md` dan 404 y que siguen los headers de seguridad.
+4. Informar el resultado, incluido lo que no se verificó.
+
+### Pendientes de la revisión del 2026-12-07
+
+- 🟢 Resuelto: el aviso del formulario ya no dice "enviado con éxito"; dice que se abrió el correo y que hay que tocar «Enviar». Sigue siendo `mailto:` (el envío real depende de la persona).
+- 🟢 Resuelto: `robertorueff@gmail.com` ya no está en la página, el JS ni `privacidad.html`; el formulario escribe solo a `info@ichinendojo.com.ar`. Sigue en el historial de git (repo público).
+- 🟢 Resuelto: la condición del 2x1 es texto visible (`promo-nota`) en el hero y bajo cada CTA, sin globo de hover; `check.py` verifica que sea igual en todas.
+- 🟠 El dominio no tiene registro DMARC (protege contra correos falsos con `@ichinendojo.com.ar`).
+- 🟠 HSTS sigue comentado en `.htaccess`.
+- 🟢 Resuelto: `ai/` (rules, guardrails, checks, architecture, security-audit, taxonomy, deploy-checklist) ya dice que el contacto va por correo (`mailto:`) y la opinión por WhatsApp.
+- 🟡 `initCtas` en `js/main.js` no se usa (ningún elemento tiene `js-cta-whatsapp`).
+
 ## Qué es
 
 Landing page de **Ichinen Dojo**, escuela de Aikido con dos sedes en CABA (Agronomía y Villa Pueyrredón). Objetivo único: que la persona pruebe una clase gratis, contactando por **WhatsApp**.

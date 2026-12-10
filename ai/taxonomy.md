@@ -19,7 +19,7 @@ Estructura de secciones y datos del sitio de Ichinen Dojo, para que el contenido
 | `#faq-completo` | Preguntas y Respuestas | Mismo acordeón, versión completa, + CTA |
 | `#galeria` | Carrusel de fotos | Carrusel de fotos de acción en B&N |
 | `#testimonios` | Qué opinan nuestros alumnos | Tarjetas de testimonios (foto, nombre, estrellas, texto) |
-| `#contacto` (footer) | Contactanos / Enviame un mensaje | Datos de contacto + formulario → WhatsApp |
+| `#contacto` (footer) | Contactanos / Enviame un mensaje | Datos de contacto + formulario → correo (`mailto:`) |
 
 ---
 

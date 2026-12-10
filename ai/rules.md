@@ -10,7 +10,7 @@ Todo bloque de contenido relevante (hero, FAQ resumen, filosofía, cada sede, ci
 
 ## R2 — Regla del Canal Único de Conversión
 
-Toda conversión (CTA, botón de teléfono, formulario de contacto) resuelve en **WhatsApp** (`wa.me`), nunca en un backend propio. No se agrega un formulario que "envíe" datos a un servidor sin que el usuario lo pida explícitamente y sin pasar antes por el `ai/security-audit.md` (implicaría manejo de datos personales, Ley 25.326).
+Toda conversión resuelve en **WhatsApp** (CTA, botones de teléfono y el formulario "Dejá tu opinión") o en **correo** (`mailto:`, formulario de contacto), nunca en un backend propio. No se agrega un formulario que "envíe" datos a un servidor sin que el usuario lo pida explícitamente y sin pasar antes por el `ai/security-audit.md` (implicaría manejo de datos personales, Ley 25.326).
 
 ## R3 — Regla de Consistencia de Datos de Contacto
 

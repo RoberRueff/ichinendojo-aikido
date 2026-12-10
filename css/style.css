@@ -195,13 +195,12 @@ h2::after {
   .site-nav { gap: 2px; }
   .site-nav a { padding: 8px 8px; font-size: 0.78rem; }
 }
-/* Globos: debajo del "Quiero probar clase gratis" del menú
-   y de los botones "Hola! Vi la promo 2x1..." (ahí como ::after, así el texto está en un solo lugar) */
+/* Globo del menú: debajo del "Quiero probar clase gratis" */
 .site-nav__cta { position: relative; }
-.site-nav__hint,
-a.btn--accent::after {
+.site-nav__hint {
   position: absolute;
   top: calc(100% + 12px);
+  right: 0;
   width: 250px;
   z-index: 20;
   padding: 10px 12px;
@@ -213,46 +212,16 @@ a.btn--accent::after {
   line-height: 1.4;
   text-transform: none;
   letter-spacing: 0;
-  white-space: normal;   /* el link es nowrap; la leyenda tiene que cortar renglones */
+  white-space: normal;
   font-weight: 400;
   text-align: left;
   box-shadow: 0 6px 18px rgba(0,0,0,0.3);
   opacity: 0;
   visibility: hidden;
+  transform: translateY(-4px);
   transition: opacity .2s ease, transform .2s ease, visibility .2s;
   pointer-events: none;
 }
-.site-nav__hint { right: 0; transform: translateY(-4px); }
-a.btn--accent { position: relative; }
-a.btn--accent:hover,
-a.btn--accent:focus-visible { z-index: 10; }  /* el globo queda por encima de lo que sigue */
-a.btn--accent::after {
-  content: "En un 2x1, el primer mes pagan una sola cuota entre los dos.";
-  left: 50%;
-  transform: translate(-50%, -4px);
-}
-a.btn--accent::before {   /* flechita del globo */
-  content: "";
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 21;
-  border: 6px solid transparent;
-  border-top: 0;
-  border-bottom-color: var(--color-white);
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .2s ease, visibility .2s;
-}
-@media (hover: hover) {
-  a.btn--accent:hover::after,
-  a.btn--accent:hover::before { opacity: 1; visibility: visible; }
-  a.btn--accent:hover::after { transform: translate(-50%, 0); }
-}
-a.btn--accent:focus-visible::after,
-a.btn--accent:focus-visible::before { opacity: 1; visibility: visible; }
-a.btn--accent:focus-visible::after { transform: translate(-50%, 0); }
 .site-nav__hint::before {   /* flechita apuntando al link */
   content: "";
   position: absolute;
@@ -270,9 +239,7 @@ a.btn--accent:focus-visible::after { transform: translate(-50%, 0); }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-nav a { transition: none; }
-  .site-nav__hint,
-  a.btn--accent::after,
-  a.btn--accent::before { transition: none; }
+  .site-nav__hint { transition: none; }
   .site-nav a:hover,
   .site-nav a:focus-visible { transform: none; }
 }
@@ -698,7 +665,7 @@ a.btn--accent:focus-visible::after { transform: translate(-50%, 0); }
   font-size: 0.85rem;
 }
 .contact-form .btn { align-self: flex-start; }
-.site-footer .contact-form__ok { margin: 0; color: #7ddc8f; font-weight: 700; }
+.site-footer .contact-form__ok { margin: 0; padding: 12px 16px; background: #1e7e34; color: #fff; border: 2px solid #7ddc8f; border-radius: 4px; }
 
 .footer-bottom {
   display: flex;
@@ -808,3 +775,21 @@ a.btn--accent:focus-visible::after { transform: translate(-50%, 0); }
   .hero { min-height: 560px; }
   .btn + .btn { margin-left: 0; margin-top: 10px; display: block; }
 }
+
+/* Botón del hero: elegir WhatsApp o formulario */
+.hero__elegir .btn--outline { color: var(--color-white); border-color: var(--color-white); }
+#contactForm { scroll-margin-top: var(--header-h); }
+
+/* Condiciones del 2x1: siempre visibles (también en celular) */
+.promo-nota { max-width: 36rem; margin: 10px auto 0; font-size: 0.85rem; line-height: 1.4; opacity: 0.9; }
+.hero .promo-nota {
+  margin: 0 0 16px;
+  max-width: 34rem;
+  color: var(--color-white);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.45;
+  opacity: 1;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.7);
+}
+@media (min-width: 769px) { .hero .promo-nota { font-size: 1.3rem; } }

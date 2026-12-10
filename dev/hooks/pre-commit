@@ -1,0 +1,3 @@
+#!/bin/sh
+# shortcut: revisa los archivos del disco, no solo los agregados al commit.
+exec python3 "$(git rev-parse --show-toplevel)/dev/check.py"

@@ -15,7 +15,7 @@ La arquitectura es **deliberadamente simple**: sitio estático, sin backend, sin
          ├── Acordeón FAQ (vanilla JS)
          ├── Carrusel de galería (vanilla JS)
          ├── Menú mobile (vanilla JS)
-         └── Formulario "Enviame un mensaje" → arma link wa.me y lo abre
+         └── Formulario "Enviame un mensaje" → arma un mailto: y abre el correo del visitante
          │
          ▼
 [ DONWEB (Apache: public_html/ + .htaccess + HTTPS Let's Encrypt) ]
@@ -24,7 +24,7 @@ La arquitectura es **deliberadamente simple**: sitio estático, sin backend, sin
 [ WhatsApp (wa.me) ]   ← único destino externo; no hay servidor propio
 ```
 
-No hay capa de **Middleware/Orquestación**, ni **Motor Cognitivo (IA)**, ni **Persistencia (DB)**: el sitio no recolecta ni almacena datos de nadie. Toda conversión se resuelve en el cliente, redirigiendo a WhatsApp.
+No hay capa de **Middleware/Orquestación**, ni **Motor Cognitivo (IA)**, ni **Persistencia (DB)**: el sitio no recolecta ni almacena datos de nadie. Toda conversión se resuelve en el cliente, redirigiendo a WhatsApp o al programa de correo del visitante (`mailto:`).
 
 ## Descripción de Capas
 
@@ -37,7 +37,7 @@ HTML semántico + CSS (variables de tema: negro `#000`/`#111`, blanco, rojo-nara
 - **Acordeón FAQ:** togglea `aria-expanded` + altura del panel; sin librerías.
 - **Carrusel de galería:** flechas prev/next, sin autoplay agresivo (accesibilidad).
 - **Menú mobile:** toggle de clase en el `<nav>`.
-- **Conversión → WhatsApp:** cualquier CTA ("Probá una clase gratis", botones de sede, formulario de contacto) arma una URL `https://wa.me/<numero>?text=<mensaje codificado>` y la abre en una pestaña nueva. El formulario de contacto valida los campos (nombre/mensaje no vacíos) antes de armar el link — ver `ai/checks.md`.
+- **Conversión → WhatsApp:** cualquier CTA ("Probá una clase gratis", botones de sede) arma una URL `https://wa.me/<numero>?text=<mensaje codificado>` y la abre en una pestaña nueva. El formulario de contacto no va por WhatsApp: valida nombre, email y mensaje y abre un `mailto:` a las casillas del dojo; el envío real depende de que la persona toque «Enviar» en su correo — ver `ai/checks.md`.
 
 ### Capa de Hosting (DonWeb)
 

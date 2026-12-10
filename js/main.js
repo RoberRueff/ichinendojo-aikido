@@ -347,9 +347,19 @@
     }, function () {
       return "Hola! Soy " + nombre.value.trim() + " (" + email.value.trim() + "). " + mensaje.value.trim();
     }, "envio_formulario", function (texto) {
-      window.location.href = "mailto:info@ichinendojo.com.ar,robertorueff@gmail.com?subject=" + encodeURIComponent("Consulta desde el sitio web") +
+      // Nueva pestaña: si el navegador usa Gmail web para los mailto:, con location.href reemplazaría el sitio.
+      var mail = document.createElement("a");
+      mail.href = "mailto:info@ichinendojo.com.ar?subject=" + encodeURIComponent("Consulta desde el sitio web") +
         "&body=" + encodeURIComponent(texto);
-      document.getElementById("contactFormOk").hidden = false;
+      mail.target = "_blank";
+      mail.rel = "noopener noreferrer";
+      document.body.appendChild(mail);
+      mail.click();
+      document.body.removeChild(mail);
+      // El aviso queda a la vista: al volver del correo la persona sigue en el formulario, sin saltar al inicio.
+      var ok = document.getElementById("contactFormOk");
+      ok.hidden = false;
+      ok.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
 

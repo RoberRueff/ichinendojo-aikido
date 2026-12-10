@@ -43,7 +43,7 @@ Revisar manualmente en el navegador (desktop + mobile ~375px):
 - Los botones "Probá una clase gratis..." y "Quiero probar clase gratis" del menú abren WhatsApp con mensaje prellenado.
 - Los botones de teléfono de cada sede y los logos de WhatsApp abren WhatsApp con el número correcto.
 - El acordeón de FAQ abre/cierra sin saltos de layout; el carrusel funciona con flechas.
-- El formulario muestra errores si falta un campo y arma bien el link de WhatsApp.
+- El formulario muestra errores si falta un campo y abre el correo (`mailto:`) con el mensaje listo; el aviso pide tocar «Enviar».
 - **GTM/GA4:** en GA4 → Informes → Tiempo real, un clic en WhatsApp registra `clic_whatsapp`.
 - **Vista previa de WhatsApp:** validar con https://developers.facebook.com/tools/debug/ (WhatsApp cachea la preview).
 
@@ -64,7 +64,7 @@ Ver `ai/guardrails.md` G1 y `ai/taxonomy.md` B.3/B.4 — repasar con el dueño d
 | El sitio se ve sin la foto del hero o con estilos viejos | Caché del navegador con archivos anteriores | Recargar con ⌘⇧R; confirmar que `.htaccess` esté subido (manda `no-cache` a HTML/CSS/JS) |
 | Error 500 en todo el sitio | `.htaccess` con un error de sintaxis | Volver a subir el `.htaccess` del repo (probado con Apache 2.4) |
 | GTM/GA4 dejan de medir | Se editó el script de GTM del `<head>` y su hash ya no coincide con la CSP | Recalcular el `sha256-…` en `.htaccess` (ver `CLAUDE.md` A7) |
-| Formulario abre WhatsApp con `undefined` en el mensaje | Campo sin `encodeURIComponent` o `value` mal leído | Revisar `js/main.js`, ver `ai/guardrails.md` G3 |
+| Formulario abre el correo o WhatsApp con `undefined` en el mensaje | Campo sin `encodeURIComponent` o `value` mal leído | Revisar `js/main.js`, ver `ai/guardrails.md` G3 |
 
 ---
 
